@@ -1,0 +1,31 @@
+{
+  "name": "ai-quota-google",
+  "version": "1.0.0",
+  "description": "Google AI Pro / Ultra 套餐额度挂件：Gemini App / Antigravity / Colab / Flow / Google One 存储 · Windows 磨砂玻璃桌面小组件",
+  "license": "Apache-2.0",
+  "author": "cyamz",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/cyamz/ai-quota-google.git"
+  },
+  "type": "module",
+  "private": true,
+  "main": "desktop/main.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "widget": "electron .",
+    "start": "node server.mjs",
+    "check": "node server.mjs --check",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "icon": "node scripts/make-icon.mjs",
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/create-shortcut.ps1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "dependencies": {
+    "koffi": "^3.6.0"
+  }
+}

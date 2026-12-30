@@ -1,0 +1,6 @@
+node_modules/
+config/config.json
+config/wallpaper.*
+*.log
+config/bridge-cache.json
+extension/_metadata/

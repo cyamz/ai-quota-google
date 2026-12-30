@@ -1,0 +1,8 @@
+{
+  "port": 47891,
+  "intervalSeconds": 60,
+  "cacheSeconds": 45,
+  "antigravity": { "enabled": true, "agyPath": "" },
+  "ui": { "summary": true, "antigravity": true, "models": true, "geminiApp": true, "colab": true, "flow": true, "storage": true, "compact": false, "lang": "zh" },
+  "widget": { "width": 470, "alwaysOnTop": true, "locked": false, "autoStart": false }
+}

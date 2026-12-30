@@ -1,0 +1,14 @@
+{
+  "extName": { "message": "AI Quota Google Bridge" },
+  "extDesc": { "message": "Reads Gemini App usage, Colab compute units, Flow credits and Google One storage with your existing Google login and pushes them to the AI Quota Google desktop widget. Read-only; cookies never leave the browser." },
+  "popupTitle": { "message": "AI Quota Google Bridge" },
+  "popupHint": { "message": "Reads Gemini App usage, Colab compute units, Flow credits and Google One storage with the Google login already in this browser. Cookies never leave the browser." },
+  "checking": { "message": "Checking…" },
+  "syncing": { "message": "Syncing…" },
+  "connected": { "message": "Connected to the widget (127.0.0.1:$PORT$) · synced $AGO$", "placeholders": { "port": { "content": "$1" }, "ago": { "content": "$2" } } },
+  "neverPushed": { "message": "No sync yet — click the button below" },
+  "notConnected": { "message": "AI Quota Google widget not running (127.0.0.1:47891)" },
+  "syncNow": { "message": "Sync now" },
+  "secondsAgo": { "message": "$N$ s ago", "placeholders": { "n": { "content": "$1" } } },
+  "minutesAgo": { "message": "$N$ min ago", "placeholders": { "n": { "content": "$1" } } }
+}

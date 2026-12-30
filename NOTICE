@@ -1,0 +1,41 @@
+AI Quota Google
+Copyright 2026 cyamz (https://github.com/cyamz/ai-quota-google)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-----------------------------------------------------------------------------
+Acknowledgements
+-----------------------------------------------------------------------------
+
+This project contains no source code from the projects below. They are the
+original sources for the undocumented Google endpoints and the bridge design
+that this project re-implements, and are credited here on purpose.
+
+Gemini App usage query (Relay UsagePageQuery: signature, variables, pools)
+  CodexBar (gemini-web plugin)  Peter Steinberger (@steipete)   MIT
+  https://github.com/steipete/CodexBar
+
+Browser-bridge extension design (Chrome MV3 extension that reads with the
+browser's existing login and pushes the data to a local widget)
+  ai-quota-deck (browser-bridge)  @JoshuaWang2211               MIT
+  https://github.com/JoshuaWang2211/ai-quota-deck
+
+Colab compute units (GET /tun/m/ccu-info)
+  google-colab-cli               Google LLC                      Apache-2.0
+  https://github.com/googlecolab/google-colab-cli
+  colab-monitor                  @hohieuai                       Apache-2.0
+  https://github.com/hohieuai/colab-monitor
+
+Flow credits (batchexecute RPC "nzlxg": WIZ tokens, request shape)
+  gflow-cli                      @ffroliva                       MIT
+  https://github.com/ffroliva/gflow-cli
+  gflow-cli-unofficial           @tranzmatt                      MIT
+  https://github.com/tranzmatt/gflow-cli-unofficial
+
+Antigravity quota via the official `agy usage --json` CLI
+  antigravity-quota              @NyboTV                         MIT
+  https://github.com/NyboTV/antigravity-quota
+
+Frosted-glass compositing trade-offs on Windows 11 (DWM blur, acrylic,
+screen capture vs. PrintWindow)
+  rf-glass (PATCHES notes, vendored in the author's tessera-source)
