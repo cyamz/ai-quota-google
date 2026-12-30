@@ -554,6 +554,44 @@ code {
   text-overflow: ellipsis;
 }
 
+/* 有 5h / 周两个窗口的列是 <button>：整块可点切换主数字看哪个窗口 */
+button.stat.toggle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat.toggle:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+button.stat.toggle:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+  outline-offset: -1px;
+}
+
+.stat-switch {
+  margin-left: auto;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--t3);
+  opacity: 0.75;
+}
+
+/* 存储行的 Gmail / 云端硬盘 / 相册 明细 */
+.qrow-parts {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--t3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* 面板标题 */
 
 .panel-head {

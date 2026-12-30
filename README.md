@@ -41,6 +41,7 @@ Gemini App 用量 · Antigravity 代码模型池 · Colab 计算单元 · Flow �
 | 🔌 **不重新登录** | 一个 Chrome 桥接扩展用浏览器里**现成的** Google 登录态读数据，cookie 不离开浏览器，挂件不向 Google 发任何请求 |
 | 🌐 **中英双语** | 默认中文，设置里一键切换；右键菜单、托盘菜单、扩展弹窗一起切 |
 | 📎 **紧凑模式** | 底栏一个按钮，一键收起所有面板只留摘要条；窗口高度随内容自动贴合 |
+| 🔀 **摘要条可切换** | 顶部 Gemini App / Gemini / Claude 三列点一下，就在 5 小时 / 周上限之间切换主数字；各列各记各的 |
 | 🗂 **可折叠分组** | 面板里的分组点标题即折叠，折叠时标题下压一行剩余量（`5h 19% · 周 73%`）；状态会记住 |
 | 🚀 **快捷入口** | 每张卡片标题右侧的 ↗ 直接跳转；设置里可以加自己的网页或本机程序（比如 Netflix、本机 Antigravity） |
 | 📌 **桌面挂件** | 拖动、置顶、锁定位置（鼠标穿透，纯展示）、开机自启、桌面快捷方式 + Ctrl+Alt+Q 唤出 |
@@ -51,9 +52,9 @@ Gemini App 用量 · Antigravity 代码模型池 · Colab 计算单元 · Flow �
 
 | | Gemini App | Antigravity | Colab 计算单元 | Flow 积分 | Google One 存储 |
 |---|---|---|---|---|---|
-| 来源 | `gemini.google.com/usage` 页面背后的 Relay 查询 `UsagePageQuery` | 官方 CLI `agy usage --json` | `GET colab.research.google.com/tun/m/ccu-info`（官方 `colab` CLI 读的就是它） | Flow 页面自己读积分的内部 RPC `nzlxg`（`batchexecute`） | Drive 网页内嵌的 `window['_DRIVE_ivd']`（已用字节），总量按账号档位（Pro 2 TB / Ultra 30 TB / 免费 15 GB） |
+| 来源 | `gemini.google.com/usage` 页面背后的 Relay 查询 `UsagePageQuery` | 官方 CLI `agy usage --json` | `GET colab.research.google.com/tun/m/ccu-info`（官方 `colab` CLI 读的就是它） | Flow 页面自己读积分的内部 RPC `nzlxg`（`batchexecute`） | `one.google.com/storage/` 页面源码里内嵌的字节数（总量 + 套餐名、已用量、Gmail / 云端硬盘 / 相册 各自用量；`www.google.com/settings/storage` 也跳到这页） |
 | 鉴权 | Chrome 桥接扩展 | 本机 `agy login` | Chrome 桥接扩展 | Chrome 桥接扩展 | Chrome 桥接扩展 |
-| 展示 | 5 小时窗口、7 天周上限、每日功能池（`BOUNDED_CAP_DAILY`，Google 的返回里不写是哪个功能）、各池剩余 credits、套餐（Pro / Free） | Gemini 组 / Claude & GPT 组：5 小时滚动窗口、7 天周上限、模型列表 | 剩余单元、每小时消耗率、在跑的机器数、按当前消耗预计用完时间 | 剩余积分、下次重置时间（Pro 按月发放，到期清零不累积） | 已用 / 总量、已用比例 |
+| 展示 | 5 小时窗口、7 天周上限、每日功能池（`BOUNDED_CAP_DAILY`，Google 的返回里不写是哪个功能）、各池剩余 credits、套餐（Pro / Free） | Gemini 组 / Claude & GPT 组：5 小时滚动窗口、7 天周上限、模型列表 | 剩余单元、每小时消耗率、在跑的机器数、按当前消耗预计用完时间 | 剩余积分、下次重置时间（Pro 按月发放，到期清零不累积） | 已用 / 总量、已用比例、Gmail / 云端硬盘 / 相册 各自用量 |
 
 **Antigravity ≠ Gemini App**：两者是独立的池子。`agy usage` 给的是 Antigravity 代码模型池的额度，gemini.google.com 网页 / App 的用量要靠 Google 登录态另读，所以分成两张卡片、各自可开关。
 
@@ -92,18 +93,19 @@ Google 不允许内嵌浏览器登录，Chrome 的 cookie 又只在它自己的�
 
 | | |
 |---|---|
-| 扩展做什么 | 带 cookie 请求 Gemini 的 `UsagePageQuery`、Colab 的 `ccu-info`、Flow 的 `nzlxg` 和 Drive 页面里的存储用量，把**响应文本**（存储只推已用字节数）POST 到 `http://127.0.0.1:47891/api/bridge`（47891–47895 逐个试），按返回的刷新间隔用 `chrome.alarms` 定时。解析全在挂件这边。 |
+| 扩展做什么 | 带 cookie 请求 Gemini 的 `UsagePageQuery`、Colab 的 `ccu-info`、Flow 的 `nzlxg` 和 Google One 存储页，把**响应文本**（存储只推解析出的字节数）POST 到 `http://127.0.0.1:47891/api/bridge`（47891–47895 逐个试），按返回的刷新间隔用 `chrome.alarms` 定时。解析全在挂件这边。 |
 | 扩展弹窗 | 图标弹出页能看到「已连接挂件 · N 秒前同步」，也能「立即同步一次」。 |
 | 没登录时 | Google 回 401，挂件会提示「Chrome 里的 Google 账号读不到这项数据」而不是瞎显示。 |
 | 浏览器关着 | 3 分钟没收到推送就当浏览器关了，挂件继续显示最后一次成功的数据，压暗并标「N 分钟前」，不清空、不报错；最后一次结果还落在 `config/bridge-cache.json`（只有解析后的数字），重启挂件也能立刻显示。装过扩展但从没成功过的，显示「等待浏览器桥接同步…」（靠 `config.json` 里的 `bridge.lastSeen` 区分），从没装过的才显示安装引导。 |
 | 扩展更新 | 改了 `extension/` 下的文件后，要在 `chrome://extensions` 点扩展卡片上的 ⟳ 重新加载。推送里带着 `extension/sw.js` 的 `VER`，比挂件 `lib/server.mjs` 里的 `BRIDGE_VER` 旧时，设置里会提示「扩展有新版本」，依赖新版本的卡片直接给一个「打开 chrome://extensions」按钮。项目目录挪动后也要重新「加载已解压的扩展程序」。 |
-| 多账号 | Gemini 按 `/u/0` → `/u/1` → … 的顺序试，取第一个能读到用量的账号；Colab / Flow / Drive 读默认账号。 |
+| 多账号 | Gemini 按 `/u/0` → `/u/1` → … 的顺序试，取第一个能读到用量的账号；Colab / Flow / 存储页读默认账号。 |
 | 为什么用 `declarativeNetRequest` | service worker 里 `fetch` 的 `referrer` 选项会被 Chrome 忽略（实测不带 Referer），而 Gemini 用量接口要看 `Referer: https://gemini.google.com/usage`、Flow 的 batchexecute 要看 `Origin`，所以用 `rules.json` 补上。 |
 | 浏览器模式 | `npm start` 同样走桥接：扩展装在哪个浏览器都行，只要挂件（或 `npm start`）在本机 47891 端口听着。 |
 
 ## 挂件操作
 
 - **拖动**：直接拖卡片任意空白处；位置、宽度会记住。
+- **摘要条切换**：顶部 Gemini App / Gemini / Claude 三列整块可点（右上角有 ⇄），在「5 小时窗口」和「周上限」之间切换主数字，副行给另一个窗口；每列各记各的，存在 `config.json` 的 `ui.summaryWindows` 里。
 - **底栏按钮**：⇱ **紧凑模式**（一键收起所有面板，只留摘要条）· 📌 置顶 · 👁 切换「剩余 / 已用」· ⚙ 设置 · ⟳ 立即刷新 · ⋯ 菜单（右键也可）。
 - **右键 / ⋯ 菜单**：置顶显示、锁定位置（鼠标穿透，只做展示，从托盘解锁）、宽度（迷你 300 / 紧凑 400 / 标准 470 / 宽 560）、紧凑模式、立即刷新（F5）、安装浏览器桥接扩展…、浏览器桥接扩展目录…、在浏览器中打开、开机自启、退出。
 - **显示开关**（设置 → 显示）：总览摘要条、Antigravity 面板、模型列表、Gemini App 面板、Colab 单元面板、Flow 积分面板、Google One 存储面板。关掉某个面板的同时停止对应取数；窗口高度随内容自动贴合，超过屏幕高度时卡片内滚动。
@@ -131,10 +133,10 @@ Google 不允许内嵌浏览器登录，Chrome 的 cookie 又只在它自己的�
 
 - 本地服务只监听 `127.0.0.1`，并校验 `Host` 必须是回环地址（防 DNS rebinding 改配置）。
 - `/api/config` 只接受白名单字段；`config/config.json` 已 gitignore。
-- Google 登录态只存在于你自己的 Chrome 里：桥接扩展带着 cookie 请求四个只读接口，cookie 不离开浏览器，推给挂件的只是响应文本 / 已用字节数。`/api/bridge` 只接受 `application/json`（网页跨站发这个 Content-Type 会先被预检拦下），挂件不主动向 Google 发任何请求。
+- Google 登录态只存在于你自己的 Chrome 里：桥接扩展带着 cookie 请求四个只读接口，cookie 不离开浏览器，推给挂件的只是响应文本 / 字节数。`/api/bridge` 只接受 `application/json`（网页跨站发这个 Content-Type 会先被预检拦下），挂件不主动向 Google 发任何请求。
 - Colab 的机器列表接口 `/tun/m/assignments` 里带 VM 访问 token，**不去碰**，在跑的机器数从 `ccu-info` 的 `assignmentsCount` 来。Flow 只读 `nzlxg`，不碰任何生成类 RPC。
 - 快捷入口只能打开 http(s) 地址、`app:antigravity` 或本机 `.exe` 的绝对路径；面板上的 ↗ 走同一个白名单。
-- 扩展只申请 `gemini.google.com`、`colab.research.google.com`、`flow.google.com`、`drive.google.com`、`www.google.com/settings`、`one.google.com` 和 `127.0.0.1` / `localhost` 的主机权限，以及 `alarms`、`storage`、`declarativeNetRequestWithHostAccess`（只为补 Referer / Origin）。
+- 扩展只申请 `gemini.google.com`、`colab.research.google.com`、`flow.google.com`、`one.google.com` 和 `127.0.0.1` / `localhost` 的主机权限，以及 `alarms`、`storage`、`declarativeNetRequestWithHostAccess`（只为补 Referer / Origin）。
 - 渲染进程 `contextIsolation + sandbox`，通过 preload 暴露的少量 IPC 与主进程通信。
 
 ## 目录结构
@@ -144,7 +146,7 @@ server.mjs              浏览器模式入口
 lib/server.mjs          本地服务（两种模式共用）：/api/quota、/api/bridge（扩展推送）等
 lib/config.mjs          配置读写（白名单）、默认快捷入口
 lib/providers/*.mjs     Antigravity / Gemini App / Colab / Flow / 存储 适配与归一化
-extension/              Chrome 桥接扩展（manifest.json、sw.js、rules.json、popup、_locales 中英）
+extension/              Chrome 桥接扩展（manifest.json、sw.js 模块型 service worker、storage-page.js 存储页解析、rules.json、popup、_locales 中英）
 desktop/main.mjs        Electron 主进程：窗口、托盘、菜单（中英）、快捷入口启动
 desktop/behind*.mjs     玻璃背后的画面合成（worker）
 desktop/icon*.mjs       图标像素画（纯 Node，可离线生成 .ico）与托盘图标
@@ -164,6 +166,9 @@ Google 拦截内嵌浏览器登录；Chrome 的 cookie 做了应用绑定加密�
 
 **为什么 Colab / Flow 的积分没有过期时间？**
 Colab 的 `ccu-info` 没有过期字段，所以不显示；Flow 的 `nzlxg` 有重置时间，面板里显示的就是它（Pro 实测按月重置）。
+
+**Nano Banana 出图到底有没有额度？**
+Gemini App 里没有单独的池子：出图走 5 小时 / 周两个池（Google 的说法是按算力计，官方不公布固定张数），所以面板上那两条就是它的额度。Flow 里出图不扣积分（积分只用于 Veo 视频），但有按模型的滚动 24 小时张数上限，`nzlxg` 不暴露这个数，所以查不到。
 
 **Chrome 每次启动都提示「停用开发者模式扩展程序」？**
 未打包扩展都会提示，直接关掉提示框，别点「停用」。
@@ -193,7 +198,7 @@ Colab 的 `ccu-info` 没有过期字段，所以不显示；Flow 的 `nzlxg` 有
 
 Gemini App / Colab / Flow / Storage are read by a tiny Chrome extension ([`extension/`](extension/)) using the Google login already in your browser — no new login, cookies never leave the browser. One-time setup: the widget's "Install bridge" button copies the extension folder to the clipboard and opens `chrome://extensions`; turn on Developer mode → Load unpacked → paste the path → Select folder. The extension pushes every minute while Chrome is open; when Chrome is closed the widget keeps showing the last data, marked "N min ago".
 
-Other features: compact mode (summary strip only, one button in the footer), collapsible groups, per-panel on/off switches, a visible scrollbar when the card is taller than the screen, shortcuts on every card header and in Settings (launch the local Antigravity app, open Gemini / Flow / Colab / AI credits / Google One pages, or add your own URLs and local executables), always-on-top, lock position, start at login, a desktop shortcut with Ctrl+Alt+Q.
+Other features: compact mode (summary strip only, one button in the footer), click a summary column (Gemini App / Gemini / Claude) to switch it between the 5-hour and the weekly limit, collapsible groups, per-panel on/off switches, a visible scrollbar when the card is taller than the screen, shortcuts on every card header and in Settings (launch the local Antigravity app, open Gemini / Flow / Colab / AI credits / Google One pages, or add your own URLs and local executables), always-on-top, lock position, start at login, a desktop shortcut with Ctrl+Alt+Q.
 
 What cannot be read: Colab compute-unit expiry (the API does not expose it), Nano Banana daily image counts in Flow, NotebookLM / Whisk / Chrome / Workspace limits — those get shortcuts instead.
 

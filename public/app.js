@@ -107,24 +107,30 @@
       burnRunway: '{burn}/时 · 约 {t}用完',
       resetIn: '刷新',
       weeklyPart: ' · 周 {p}',
+      fiveHourPart: ' · 5h {p}',
       creditsReset: '积分重置 · {abs}',
       storageUsed: '{p} 已用',
       storageSub: '{used} / {total}',
+      storageParts: '{gmail} Gmail · {drive} 云端硬盘 · {photos} 相册',
       sumGeminiApp: 'Gemini App 5h',
+      sumGeminiAppWk: 'Gemini App 周',
       sumGeminiAppHint: 'gemini.google.com · 5 小时窗口',
       sumGemini: 'Gemini 5h',
+      sumGeminiWk: 'Gemini 周',
       sumGeminiHint: 'Antigravity · Gemini 模型组',
       sumClaude: 'Claude 5h',
+      sumClaudeWk: 'Claude 周',
       sumClaudeHint: 'Antigravity · Claude & GPT 组',
+      sumToggleTip: '点击切换 5 小时 / 周上限',
       sumColab: 'Colab 单元',
       sumColabHint: 'Colab 计算单元余额',
       sumFlow: 'Flow 积分',
-      sumFlowHint: 'Flow（Veo 视频 / Nano Banana 出图）积分余额',
+      sumFlowHint: 'Flow 积分余额（Veo 视频生成用；Nano Banana 出图不扣积分、只限每日张数）',
       sumStorage: '存储',
       sumStorageHint: 'Google One 存储（Gmail / Drive / Photos 共用）',
       chipGeminiApp: 'Gemini App（gemini.google.com 网页 / App 端额度，和 Antigravity 代码模型池是两个池子）',
       chipColab: 'Google Colab 计算单元余额',
-      chipFlow: 'Google Flow（Veo 视频 / Nano Banana 出图）积分余额',
+      chipFlow: 'Google Flow 积分余额（Veo 视频生成用；Nano Banana 出图不扣积分、只限每日张数）',
       chipAntigravity: 'Google Antigravity（代码模型池，和 Gemini App 的额度是两个池子）',
       chipStorage: 'Google One 存储用量',
       panelAntigravity: 'Antigravity 代码模型池',
@@ -184,9 +190,9 @@
       errFlowLoginHint: '在装了桥接扩展的 Chrome 里打开一次 flow.google.com，确认右上角能看到积分',
       errFlowHttp: '读不到 Flow 积分（HTTP {code}）',
       errFlowParse: 'Flow 响应结构变了',
-      errStorageLogin: 'Chrome 里的 Google 账号读不到 Drive 存储用量',
-      errStorageLoginHint: '在装了桥接扩展的 Chrome 里打开一次 drive.google.com 确认能登录',
-      errStorageParse: 'Drive 页面里没找到存储用量（页面结构可能变了）',
+      errStorageLogin: 'Chrome 里的 Google 账号读不到 Google One 存储用量',
+      errStorageLoginHint: '在装了桥接扩展的 Chrome 里打开一次 one.google.com/storage 确认能登录',
+      errStorageParse: 'Google One 存储页里没找到存储用量（页面结构可能变了）',
       errInternal: '内部错误',
       settingsTitle: '设置',
       language: '语言',
@@ -278,24 +284,30 @@
       burnRunway: '{burn}/h · ~{t} left',
       resetIn: 'reset',
       weeklyPart: ' · wk {p}',
+      fiveHourPart: ' · 5h {p}',
       creditsReset: 'Credits reset · {abs}',
       storageUsed: '{p} used',
       storageSub: '{used} / {total}',
+      storageParts: '{gmail} Gmail · {drive} Drive · {photos} Photos',
       sumGeminiApp: 'Gemini App 5h',
+      sumGeminiAppWk: 'Gemini App wk',
       sumGeminiAppHint: 'gemini.google.com · 5-hour window',
       sumGemini: 'Gemini 5h',
+      sumGeminiWk: 'Gemini wk',
       sumGeminiHint: 'Antigravity · Gemini models',
       sumClaude: 'Claude 5h',
+      sumClaudeWk: 'Claude wk',
       sumClaudeHint: 'Antigravity · Claude & GPT models',
+      sumToggleTip: 'Click to switch between the 5-hour and the weekly limit',
       sumColab: 'Colab units',
       sumColabHint: 'Colab compute unit balance',
       sumFlow: 'Flow credits',
-      sumFlowHint: 'Flow (Veo video / Nano Banana images) credit balance',
+      sumFlowHint: 'Flow credit balance (Veo video generation; Nano Banana images cost no credits, only a daily count limit)',
       sumStorage: 'Storage',
       sumStorageHint: 'Google One storage (shared by Gmail / Drive / Photos)',
       chipGeminiApp: 'Gemini App (gemini.google.com web / app usage; separate pool from Antigravity)',
       chipColab: 'Google Colab compute unit balance',
-      chipFlow: 'Google Flow (Veo video / Nano Banana images) credits',
+      chipFlow: 'Google Flow credit balance (Veo video generation; Nano Banana images cost no credits, only a daily count limit)',
       chipAntigravity: 'Google Antigravity (code model pool; separate from Gemini App)',
       chipStorage: 'Google One storage usage',
       panelAntigravity: 'Antigravity code model pool',
@@ -355,9 +367,9 @@
       errFlowLoginHint: 'Open flow.google.com once in the bridged Chrome and check the credits show',
       errFlowHttp: 'Cannot read Flow credits (HTTP {code})',
       errFlowParse: 'Flow response format changed',
-      errStorageLogin: 'The Google account in Chrome cannot read Drive storage',
-      errStorageLoginHint: 'Open drive.google.com once in the bridged Chrome and make sure you are signed in',
-      errStorageParse: 'Storage usage not found on the Drive page (layout may have changed)',
+      errStorageLogin: 'The Google account in Chrome cannot read Google One storage',
+      errStorageLoginHint: 'Open one.google.com/storage once in the bridged Chrome and make sure you are signed in',
+      errStorageParse: 'Storage usage not found on the Google One storage page (layout may have changed)',
       errInternal: 'Internal error',
       settingsTitle: 'Settings',
       language: 'Language',
@@ -435,7 +447,7 @@
 
   /* ---------------- 状态 ---------------- */
 
-  const UI_DEFAULTS = { summary: true, antigravity: true, models: true, geminiApp: true, colab: true, flow: true, storage: true, compact: false, collapsed: {}, lang: 'zh' };
+  const UI_DEFAULTS = { summary: true, antigravity: true, models: true, geminiApp: true, colab: true, flow: true, storage: true, compact: false, collapsed: {}, summaryWindows: {}, lang: 'zh' };
   const state = {
     data: null,
     mode: localStorage.getItem('qg:mode') === 'used' ? 'used' : 'remaining',
@@ -546,7 +558,7 @@
   function fmtShort(ms) {
     if (ms <= 0) return lang === 'en' ? 'now' : '即将';
     const { d, h, m } = splitDur(ms);
-    if (d > 0) return `${d}d${h}h`;
+    if (d > 0) return lang === 'en' ? `${d}d${h}h` : `${d}天${h}h`;
     if (h > 0) return `${h}h${String(m).padStart(2, '0')}m`;
     return `${m}m`;
   }
@@ -724,11 +736,11 @@
     const P = state.data?.providers || {};
     const cols = [];
     if (state.ui.geminiApp) {
-      cols.push({ label: t('sumGeminiApp'), hint: t('sumGeminiAppHint'), provider: P.geminiApp, bucket: findBucket(P.geminiApp, 'gemini-app', '5h'), weekly: findBucket(P.geminiApp, 'gemini-app', 'weekly') });
+      cols.push({ key: 'gemini-app', label: t('sumGeminiApp'), labelWk: t('sumGeminiAppWk'), hint: t('sumGeminiAppHint'), provider: P.geminiApp, bucket: findBucket(P.geminiApp, 'gemini-app', '5h'), weekly: findBucket(P.geminiApp, 'gemini-app', 'weekly') });
     }
     if (state.ui.antigravity) {
-      cols.push({ label: t('sumGemini'), hint: t('sumGeminiHint'), provider: P.antigravity, bucket: findBucket(P.antigravity, 'gemini', '5h'), weekly: findBucket(P.antigravity, 'gemini', 'weekly') });
-      cols.push({ label: t('sumClaude'), hint: t('sumClaudeHint'), provider: P.antigravity, bucket: findBucket(P.antigravity, '3p', '5h'), weekly: findBucket(P.antigravity, '3p', 'weekly') });
+      cols.push({ key: 'gemini', label: t('sumGemini'), labelWk: t('sumGeminiWk'), hint: t('sumGeminiHint'), provider: P.antigravity, bucket: findBucket(P.antigravity, 'gemini', '5h'), weekly: findBucket(P.antigravity, 'gemini', 'weekly') });
+      cols.push({ key: '3p', label: t('sumClaude'), labelWk: t('sumClaudeWk'), hint: t('sumClaudeHint'), provider: P.antigravity, bucket: findBucket(P.antigravity, '3p', '5h'), weekly: findBucket(P.antigravity, '3p', 'weekly') });
     }
     if (state.ui.colab) cols.push({ label: t('sumColab'), hint: t('sumColabHint'), provider: P.colab, units: P.colab?.ok ? P.colab.data.groups[0]?.buckets[0] ?? null : null });
     if (state.ui.flow) cols.push({ label: t('sumFlow'), hint: t('sumFlowHint'), provider: P.flow, credits: P.flow?.ok ? P.flow.data.groups[0]?.buckets[0] ?? null : null });
@@ -752,11 +764,27 @@
     );
   }
 
+  /** 摘要条某一列主数字看哪个窗口：'5h'（默认）或 'weekly'；每列各记各的 */
+  function summaryWindow(key) {
+    return (state.ui.summaryWindows || {})[key] === 'weekly' ? 'weekly' : '5h';
+  }
+
+  function toggleSummaryWindow(key) {
+    const summaryWindows = { ...(state.ui.summaryWindows || {}) };
+    summaryWindows[key] = summaryWindow(key) === 'weekly' ? '5h' : 'weekly';
+    state.ui = { ...state.ui, summaryWindows };
+    render();
+    fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ui: { summaryWindows } }) }).catch(() => {});
+  }
+
   function summaryStat(c) {
-    const top = el('div', { class: 'stat-top', title: c.hint || '' }, el('span', {}, c.label), el('i', { class: 'dot' }));
+    // 有 5h 和周两个窗口的列整块可点：切换主数字看哪个窗口
+    const mode = c.weekly ? summaryWindow(c.key) : '5h';
+    const stat = el(c.weekly ? 'button' : 'div', c.weekly ? { class: 'stat toggle', type: 'button', title: t('sumToggleTip'), 'aria-label': `${c.label} / ${c.labelWk}: ${t('sumToggleTip')}`, onclick: () => toggleSummaryWindow(c.key) } : { class: 'stat' });
+    const top = el('div', { class: 'stat-top', title: c.hint || '' }, el('span', {}, mode === 'weekly' ? c.labelWk : c.label), c.weekly ? el('span', { class: 'stat-switch', 'aria-hidden': '' }, '⇄') : null, el('i', { class: 'dot' }));
     const value = el('div', { class: 'stat-value' }, '--');
     const sub = el('div', { class: 'stat-sub' }, t('loading'));
-    const stat = el('div', { class: 'stat' }, top, value, sub);
+    stat.append(top, value, sub);
     if (!state.data || !c.provider) return stat;
 
     const dot = $('.dot', stat);
@@ -806,25 +834,28 @@
       return stat;
     }
 
-    if (!c.bucket || c.bucket.disabled || c.bucket.remaining == null) {
-      // 5h 窗口被周限额"关掉"时，直接展示周的状态
-      if (c.weekly && c.weekly.remaining != null) {
-        dot.className = `dot ${levelOf(c.weekly.remaining)}`;
+    // 5h / 周：主数字跟当前选的窗口走，副行给另一个窗口；当前窗口没数据时退回另一个窗口
+    const main = mode === 'weekly' ? c.weekly : c.bucket;
+    const alt = mode === 'weekly' ? c.bucket : c.weekly;
+    if (!main || main.disabled || main.remaining == null) {
+      if (alt && alt.remaining != null) {
+        dot.className = `dot ${levelOf(alt.remaining)}`;
         value.classList.add('dim');
         value.textContent = '—';
-        sub.replaceChildren(el('span', { 'data-short': '', 'data-reset': c.weekly.resetTime || '' }), t('weeklyPart', { p: pctInt(c.weekly.remaining) }));
+        sub.replaceChildren(el('span', { 'data-short': '', 'data-reset': alt.resetTime || '' }), t(mode === 'weekly' ? 'fiveHourPart' : 'weeklyPart', { p: pctInt(state.mode === 'remaining' ? alt.remaining : 1 - alt.remaining) }));
       } else {
         return emptyStat(stat, dot, value, sub);
       }
       return stat;
     }
 
-    const v = displayValue(c.bucket);
-    dot.className = `dot ${levelOf(c.bucket.remaining)}`;
+    const v = displayValue(main);
+    dot.className = `dot ${levelOf(main.remaining)}`;
     value.textContent = pct(v);
     const parts = [];
-    if (c.bucket.resetTime) parts.push(el('span', { 'data-short': '', 'data-reset': c.bucket.resetTime }), t('resetIn'));
-    if (c.weekly && c.weekly.remaining != null) parts.push(t('weeklyPart', { p: pctInt(state.mode === 'remaining' ? c.weekly.remaining : 1 - c.weekly.remaining) }));
+    // 周窗口的重置时间动辄"4天18h"，加上"刷新"两个字会把后面的 5h 挤出省略号，所以只在 5h 模式写"刷新"
+    if (main.resetTime) parts.push(el('span', { 'data-short': '', 'data-reset': main.resetTime }), mode === 'weekly' ? '' : t('resetIn'));
+    if (alt && alt.remaining != null) parts.push(t(mode === 'weekly' ? 'fiveHourPart' : 'weeklyPart', { p: pctInt(state.mode === 'remaining' ? alt.remaining : 1 - alt.remaining) }));
     sub.replaceChildren(...parts);
     return stat;
   }
@@ -864,7 +895,7 @@
     return el('div', { class: 'qrow units' }, el('div', { class: 'qrow-head' }, el('span', { class: 'qrow-label' }, credits ? t('window.credits') : t('window.units')), value), meta);
   }
 
-  /** 存储行：和别的桶相反，条子画的是"已用" */
+  /** 存储行：和别的桶相反，条子画的是"已用"；页面给了 Gmail / 云端硬盘 / 相册 明细时在条子下面压一行 */
   function storageRow(bucket) {
     const used = bucket.usedBytes;
     const total = bucket.totalBytes;
@@ -874,7 +905,13 @@
     const value = el('span', { class: `qrow-val ${lvl}` }, ratio == null ? '—' : pct(ratio));
     const width = ratio == null ? 0 : Math.max(ratio * 100, 2.5);
     const bar = el('div', { class: `bar ${lvl}` }, el('i', { style: `width:${width}%` }));
-    return el('div', { class: 'qrow storage' }, el('div', { class: 'qrow-head' }, el('span', { class: 'qrow-label' }, t('window.storage')), el('span', { class: 'qrow-right' }, meta, value)), bar);
+    const node = el('div', { class: 'qrow storage' }, el('div', { class: 'qrow-head' }, el('span', { class: 'qrow-label' }, t('window.storage')), el('span', { class: 'qrow-right' }, meta, value)), bar);
+    const parts = Array.isArray(bucket.parts) ? bucket.parts : [];
+    if (parts.length) {
+      const size = (id) => { const p = parts.find((x) => x.id === id); return p ? fmtBytes(p.usedBytes) : '—'; };
+      node.append(el('div', { class: 'qrow-parts' }, t('storageParts', { gmail: size('gmail'), drive: size('drive'), photos: size('photos') })));
+    }
+    return node;
   }
 
   function bucketRow(bucket) {
@@ -950,7 +987,7 @@
     const http = (err.message || '').match(/HTTP\s+(\d+)/)?.[1] || '?';
     const detail = (err.message || '').split(/[:：]/).slice(1).join(':').trim();
     const map = {
-      BRIDGE_UNAUTH: { title: t('errBridgeUnauth'), hint: t('errBridgeUnauthHint', { url: { geminiApp: 'gemini.google.com/usage', colab: 'colab.research.google.com', flow: 'flow.google.com', storage: 'drive.google.com' }[provider] || '' }) },
+      BRIDGE_UNAUTH: { title: t('errBridgeUnauth'), hint: t('errBridgeUnauthHint', { url: { geminiApp: 'gemini.google.com/usage', colab: 'colab.research.google.com', flow: 'flow.google.com', storage: 'one.google.com/storage' }[provider] || '' }) },
       BRIDGE_NETWORK: { title: t('errBridgeNetwork', { detail }), hint: err.hint },
       GOOGLE_RATE: { title: t('errGoogleRate'), hint: null },
       GOOGLE_HTTP: { title: t('errGoogleHttp', { code: http }), hint: err.hint },

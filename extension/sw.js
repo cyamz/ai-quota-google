@@ -1,6 +1,7 @@
 // AI Quota Google 浏览器桥接：在浏览器里用现成的 Google 登录态读四样东西，推给本机的 AI Quota Google 小组件。
-// 只读接口，cookie 不离开浏览器；每次只把响应文本（存储只推已用字节数）POST 到 127.0.0.1 的本地服务，解析在小组件那边做。
-const VER = 3; // 改了这里的读取逻辑就 +1，小组件据此提示"请在 chrome://extensions 重新加载扩展"
+// 只读接口，cookie 不离开浏览器；每次只把响应文本（存储只推解析出的字节数）POST 到 127.0.0.1 的本地服务，其余解析在小组件那边做。
+const VER = 4; // 改了这里的读取逻辑就 +1，小组件据此提示"请在 chrome://extensions 重新加载扩展"
+import { parseStoragePage } from './storage-page.js'; // 模块型 service worker（manifest 里 type: module）才能 import
 const SIGNATURE = '2/5lDNmBrHIZkSoin7wYb4bP/STTnKMgWgTsrorauoKeg='; // Gemini 用量页背后的 UsagePageQuery
 const VARIABLES = JSON.stringify({
   g1Request: { entrypoints: ['GEMINI_USAGE_SETTINGS_UPGRADE_BANNER'] },
@@ -84,40 +85,20 @@ async function readFlow() {
 }
 
 /**
- * Google One 存储已用量。三个来源，谁能读出来用谁：
- *  1) Drive 网页 HTML 里内嵌的 window['_DRIVE_ivd'] = '["en","<已用字节>"]'；
- *  2) https://www.google.com/settings/storage 页面上的 "143 GB of 2 TB"；
- *  3) https://one.google.com/storage/ 页面上同样的写法。
- * 页面本身不下发，只推数字（已用字节、"X of Y" 对）。每 5 次推送读一次（页面较大）。
+ * Google One 存储用量：读 one.google.com/storage/（www.google.com/settings/storage 也会跳到这里）。
+ * 这一页是服务端渲染的，总量、各产品用量、已用量都在源码里（解析见 storage-page.js），只推数字；页面本身不下发。
+ * 每 5 次推送读一次（页面较大）。
  */
-const SIZE_PAIR_RE = /(\d+(?:[.,]\d+)?)\s*(TB|GB|MB)\s*(?:of|\/)\s*(\d+(?:[.,]\d+)?)\s*(TB|GB|MB)/gi;
-const pairsOf = (html) => [...String(html || '').matchAll(SIZE_PAIR_RE)].slice(0, 3).map((m) => [m[1], m[2].toUpperCase(), m[3], m[4].toUpperCase()]);
-const IVDED_RE = /_DRIVE_ivd[^\d]{0,60}(\d{8,})/;
-
 async function readStorage() {
-  const out = { status: 0, usedBytes: null, pairs: [], probe: {} };
+  const out = { status: 0, usedBytes: null, totalBytes: null, plan: '', parts: [], probe: {} };
   try {
-    const d = await readText('https://drive.google.com/drive/my-drive/', { headers: { Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' } });
-    out.status = d.status;
-    out.signedOut = /accounts\.google\.com/.test(d.url || '');
-    const ivd = IVDED_RE.exec(d.body);
-    out.probe.drive = { len: d.body.length, ivd: !!ivd, host: (d.url || '').split('/')[2] || '' };
-    if (ivd) out.usedBytes = Number(ivd[1]);
-    out.pairs.push(...pairsOf(d.body));
+    const r = await readText('https://one.google.com/storage/', { headers: { Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' } });
+    out.status = r.status;
+    out.signedOut = /accounts\.google\.com/.test(r.url || '');
+    Object.assign(out, parseStoragePage(r.body));
+    out.probe = { status: r.status, len: r.body.length, host: (r.url || '').split('/')[2] || '', total: out.totalBytes != null, used: out.usedBytes != null, parts: out.parts.length };
   } catch (err) {
-    out.probe.drive = { error: String(err && err.message ? err.message : err) };
-  }
-  if (out.usedBytes == null) {
-    for (const [key, url] of [['settings', 'https://www.google.com/settings/storage'], ['one', 'https://one.google.com/storage/']]) {
-      try {
-        const r = await readText(url, { headers: { Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' } });
-        const pairs = pairsOf(r.body);
-        out.probe[key] = { status: r.status, len: r.body.length, host: (r.url || '').split('/')[2] || '', pairs: pairs.length };
-        out.pairs.push(...pairs);
-      } catch (err) {
-        out.probe[key] = { error: String(err && err.message ? err.message : err) };
-      }
-    }
+    out.error = String(err && err.message ? err.message : err);
   }
   return out;
 }

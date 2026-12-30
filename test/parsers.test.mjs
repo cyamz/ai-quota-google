@@ -5,6 +5,7 @@ import { usageUrl, parseGeminiUsage, normalizeGeminiApp } from '../lib/providers
 import { parseCcuInfo, normalizeColab, ccuInfoUrl } from '../lib/providers/colab.mjs';
 import { parseFlowCredits, normalizeFlow, wizToken } from '../lib/providers/flow.mjs';
 import { normalizeStorage, totalForTier } from '../lib/providers/storage.mjs';
+import { parseStoragePage } from '../extension/storage-page.js';
 
 test('usageUrl 带上 query_signature 与 variables', () => {
   const u = new URL(usageUrl('/u/1'));
@@ -117,14 +118,51 @@ test('parseFlowCredits：余额为 0 时 [0] 省略读作 0；没有帧抛错', 
   assert.equal(wizToken('<html></html>', 'SNlM0e'), null);
 });
 
-test('storage：总量按账号档位（Pro 2 TiB / Ultra 30 TiB / 免费 15 GiB），已用来自 Drive', () => {
+test('storage：总量按账号档位兜底（Pro 2 TiB / Ultra 30 TiB / 免费 15 GiB），明细按 gmail / drive / photos 排序', () => {
   assert.equal(totalForTier('TIER1'), 2 * 1024 ** 4);
   assert.equal(totalForTier('TIER2'), 30 * 1024 ** 4);
   assert.equal(totalForTier(''), 15 * 1024 ** 3);
   assert.equal(totalForTier('TIER9'), null);
-  const data = normalizeStorage({ usedBytes: 143 * 1024 ** 3, totalBytes: totalForTier('TIER1') });
+  const data = normalizeStorage({ usedBytes: 143 * 1024 ** 3, totalBytes: totalForTier('TIER1'), parts: [{ product: 'photos', bytes: 100 }, { product: 'gmail', bytes: 20 }, { product: 'bogus', bytes: 5 }], plan: 'Google One' });
   const b = data.groups[0].buckets[0];
   assert.equal(b.window, 'storage');
   assert.ok(Math.abs(b.remaining - (1 - 143 / 2048)) < 1e-12);
+  assert.deepEqual(b.parts, [{ id: 'gmail', usedBytes: 20 }, { id: 'photos', usedBytes: 100 }]);
+  assert.equal(data.planName, 'Google One');
   assert.equal(normalizeStorage({ usedBytes: null }).groups[0].buckets[0].usedBytes, null);
+  assert.deepEqual(normalizeStorage({ usedBytes: 1 }).groups[0].buckets[0].parts, []);
+});
+
+// one.google.com/storage/ 源码的骨架：数字和真实页面一个写法（换成假数据）
+const onePage = (sentence, planName = 'Google One 会员服务', productNames = ['Google 相册', 'Gmail', 'Google 云端硬盘']) => `<!doctype html><html lang="zh-CN"><head><style>.a{font-size:12px}</style></head><body>
+<div class="tGIlDd">您已获得 2 TB 的存储空间</div><div>您的 Google 账号自带 15 GB 存储空间，这部分空间已包含在其他 Google One 方案提供的总存储空间内。</div>
+<div class="qN8oze">${sentence}</div>
+<script>AF_initDataCallback({key: 'ds:1', data:[], sideChannel: {}});</script>
+<script>AF_initDataCallback({key: 'ds:2', hash: '1', data:[[["someone@example.com",null,2,null,[1]],null,[3,["214748364800","200 GB"],${JSON.stringify(productNames[0])},"desc",[0.1,0.2,0.3]], [4,["214748365","0.2 GB"],${JSON.stringify(productNames[1])},"desc"], [[2,["322122547","0.3 GB"],${JSON.stringify(productNames[2])},"desc"], null,["214748365542","200.5 GB"],["0","0 GB"],"0",[[["2199023255552","2 TB"],${JSON.stringify(planName)}]],null,["1981534890010","1.8 TB"],null,1,[null,"您已获得 2 TB 的存储空间"]], sideChannel: {}});</script>
+</body></html>`;
+
+test('parseStoragePage：中文页 —— "已使用 200.5 GB，共 2 TB" 找回精确字节，总量 / 套餐 / 各产品明细', () => {
+  const r = parseStoragePage(onePage('已使用 200.5 GB，共 2 TB'));
+  assert.equal(r.usedBytes, 214748365542);
+  assert.equal(r.totalBytes, 2199023255552);
+  assert.equal(r.plan, 'Google One 会员服务');
+  assert.deepEqual(r.parts, [{ product: 'photos', bytes: 214748364800 }, { product: 'gmail', bytes: 214748365 }, { product: 'drive', bytes: 322122547 }]);
+});
+
+test('parseStoragePage：英文页 "200.5 GB of 2 TB used"，产品名 Google Photos / Gmail / Google Drive', () => {
+  const r = parseStoragePage(onePage('200.5 GB of 2 TB used', 'Google One Premium', ['Google Photos', 'Gmail', 'Google Drive']));
+  assert.equal(r.usedBytes, 214748365542);
+  assert.equal(r.totalBytes, 2199023255552);
+  assert.equal(r.plan, 'Google One Premium');
+  assert.deepEqual(r.parts.map((p) => p.product), ['photos', 'gmail', 'drive']);
+});
+
+test('parseStoragePage：套餐块缺失时用句子里的容量换算（1024 进制）；没有句子的页面全空', () => {
+  const noPlan = onePage('已使用 3 GB，共 15 GB', 'x').replace(/\[\[\["2199023255552","2 TB"\],"x"\]\]/, 'null');
+  const r = parseStoragePage(noPlan);
+  assert.equal(r.usedBytes, 3 * 1024 ** 3);
+  assert.equal(r.totalBytes, 15 * 1024 ** 3);
+  assert.equal(r.plan, '');
+  const empty = parseStoragePage('<html><body>请登录</body></html>');
+  assert.deepEqual(empty, { usedBytes: null, totalBytes: null, plan: '', parts: [] });
 });
