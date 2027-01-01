@@ -1358,6 +1358,39 @@
     els.menuBtn.innerHTML = ICON.menu;
     els.bridgeDirBtn.addEventListener('click', () => bridge.installBridge());
 
+    /* 空白处：双击 = 展开 / 收起（紧凑模式），按住拖动 = 移动窗口。
+       交互元素和设置弹窗不算空白；卡片主体上的按点只把滚动条让出来（拖动跳过，双击仍有效）；
+       真拖动过（累计位移 >6px）的那一下不当双击。拖动本体在主进程（widget:drag-start）。 */
+    const cardBody = $('#cardBody');
+    const isBlank = (e) => !e.target.closest('button,input,select,textarea,label,a,.modal,.modal *');
+    let dragOn = false, dragMoved = false, downX = 0, downY = 0;
+    document.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || !isBlank(e) || e.target === cardBody) return;
+      dragOn = true;
+      dragMoved = false;
+      downX = e.screenX;
+      downY = e.screenY;
+      bridge.dragStart();
+    });
+    document.addEventListener('mousemove', (e) => {
+      if (dragOn && Math.abs(e.screenX - downX) + Math.abs(e.screenY - downY) > 6) dragMoved = true;
+    });
+    const endDrag = () => {
+      if (!dragOn) return;
+      dragOn = false;
+      bridge.dragEnd();
+    };
+    document.addEventListener('mouseup', endDrag);
+    window.addEventListener('blur', endDrag);
+    document.addEventListener('dblclick', (e) => {
+      if (e.button !== 0 || !isBlank(e)) return;
+      if (dragMoved) {
+        dragMoved = false; // 刚拖完窗口的松手不算双击
+        return;
+      }
+      toggleCompact();
+    });
+
     // 玻璃：主进程送来"窗口后方那一小块真实屏幕"（JPEG），对齐到卡片坐标后裁成圆角并模糊
     let behindUrl = null;
     bridge.onBehind(({ image, offsetX, offsetY, width, height }) => {

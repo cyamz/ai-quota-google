@@ -18,6 +18,8 @@ contextBridge.exposeInMainWorld('quota', {
   openExtensionDir: () => ipcRenderer.send('widget:open-extension'),
   installBridge: () => ipcRenderer.send('widget:install-bridge'),
   openTarget: (target) => ipcRenderer.send('widget:open-target', target),
+  dragStart: () => ipcRenderer.send('widget:drag-start'),
+  dragEnd: () => ipcRenderer.send('widget:drag-end'),
   onState: on('widget:state-changed'),
   onWidth: on('widget:width'),
   onRefresh: on('widget:refresh'),

@@ -230,6 +230,7 @@ function createWindow() {
     schedulePersist();
   });
   win.on('moved', schedulePersist);
+  win.on('blur', stopDrag);
   win.on('show', () => scheduleCapture(0));
   win.on('page-title-updated', (e) => e.preventDefault()); // 窗口标题固定，方便按标题找到窗口
   win.on('closed', () => {
@@ -536,6 +537,34 @@ function refreshTray() {
 /* ---------------- 渲染进程 IPC ---------------- */
 
 ipcMain.handle('widget:state', () => currentState());
+
+/* ---------------- 空白处手动拖动 ----------------
+   以前空白处是 CSS 拖拽区（app-region: drag），但拖拽区会把鼠标事件整个吞掉，
+   页面收不到 dblclick，"双击空白展开/收起"就没法做。改成手动拖：
+   页面在空白处按下时发 drag-start，这里轮询光标跟着移窗口；松开发 drag-end。
+   位置持久化不受影响：setPosition 照样触发 moved → schedulePersist。 */
+let drag = null;
+function stopDrag() {
+  if (!drag) return;
+  clearInterval(drag.timer);
+  drag = null;
+  schedulePersist(); // setPosition 不触发 moved（实测），松手后自己补一次位置持久化
+}
+ipcMain.on('widget:drag-start', () => {
+  if (!win || win.isDestroyed() || drag) return;
+  const b = win.getBounds();
+  const c = screen.getCursorScreenPoint();
+  drag = { x: b.x, y: b.y, cx: c.x, cy: c.y, timer: null };
+  drag.timer = setInterval(() => {
+    if (!drag || !win || win.isDestroyed()) return stopDrag();
+    const p = screen.getCursorScreenPoint();
+    const b2 = win.getBounds();
+    const nx = drag.x + p.x - drag.cx;
+    const ny = drag.y + p.y - drag.cy;
+    if (nx !== b2.x || ny !== b2.y) win.setPosition(nx, ny);
+  }, 16);
+});
+ipcMain.on('widget:drag-end', stopDrag);
 
 ipcMain.on('widget:resize', (_e, payload) => {
   if (!win || !payload) return;

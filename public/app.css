@@ -1445,14 +1445,13 @@ body.desktop .stage {
 body.desktop .card {
   width: var(--widget-width, 470px);
   animation: none;
-  -webkit-app-region: drag;
-  app-region: drag;
+  /* 空白处不再用 CSS 拖拽区（app-region: drag）：拖拽区会吞掉鼠标事件，页面收不到 dblclick，
+     双击"展开/收起"就做不了。拖动改由主进程手动实现（见 desktop/main.mjs 的 widget:drag-start）。 */
   cursor: default;
   user-select: none;
 }
 
-/* 这版 Chromium 里 app-region 会被继承，而且卡片上排在内容之后的伪元素 ::after 会把按钮刚减掉的区域重新盖回拖拽区，
-   所以玻璃的颗粒/高光层都是真实元素且放在内容之前（见 index.html）；这里只给按钮 no-drag。 */
+/* 按钮这些 no-drag 是历史遗留（当年卡片是拖拽区）；现在整卡都不是拖拽区，留着无害 */
 
 body.desktop .card button,
 body.desktop .card input,
@@ -1514,8 +1513,7 @@ body.desktop .card > .card-body {
   z-index: 3;
 }
 
-/* 面板的边缘高光画在内容之后，又从卡片继承了 drag，会把面板里的按钮（登录 / 重试）重新盖成拖拽区；
-   对拖拽区计算"透明"：none = 不参与，底下的按钮 no-drag 才能露出来 */
+/* 下面两条 no-drag / none 也是拖拽区时代的遗留（卡片已不是拖拽区），留着无害 */
 body.desktop .panel::after {
   -webkit-app-region: none;
   app-region: none;
