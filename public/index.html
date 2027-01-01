@@ -160,6 +160,50 @@
     </form>
   </div>
 
+  <!-- 连接浏览器：桥接扩展的安装向导（商店安装 / 本机安装两种方式） -->
+  <div class="modal" id="bridgeModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="glass dialog bridge-guide" role="dialog" aria-labelledby="bridgeGuideTitle">
+      <div class="dialog-head">
+        <h2 id="bridgeGuideTitle" data-i18n="guideTitle">Connect browser</h2>
+        <button class="btn icon" type="button" data-close data-i18n-aria="close"></button>
+      </div>
+      <p class="guide-intro" data-i18n="guideIntro"></p>
+
+      <section class="guide-option" id="guideStore" hidden>
+        <div class="guide-option-head">
+          <span class="guide-num">1</span>
+          <h3 data-i18n="guideStoreTitle"></h3>
+          <span class="tag" data-i18n="guideRecommended"></span>
+        </div>
+        <p data-i18n="guideStoreDesc"></p>
+        <button class="btn primary" type="button" id="guideStoreBtn" data-i18n="guideStoreBtn"></button>
+      </section>
+
+      <section class="guide-option" id="guideLocal">
+        <div class="guide-option-head">
+          <span class="guide-num" id="guideLocalNum">1</span>
+          <h3 data-i18n="guideLocalTitle"></h3>
+        </div>
+        <p data-i18n="guideLocalDesc"></p>
+        <ol class="guide-steps">
+          <li><span data-i18n="guideStep1"></span><button class="btn desktop-only" type="button" id="guideCopyBtn" data-i18n="guideCopy"></button></li>
+          <li><span data-i18n="guideStep2"></span><button class="btn desktop-only" type="button" id="guideOpenBtn" data-i18n="guideOpen"></button></li>
+          <li><span data-i18n="guideStep3"></span></li>
+          <li><span data-i18n="guideStep4"></span><code id="guideExtDir"></code></li>
+          <li><span data-i18n="guideStep5"></span></li>
+        </ol>
+      </section>
+
+      <p class="guide-note" data-i18n="guideNote"></p>
+      <p class="guide-note" data-i18n="guideNoteDev"></p>
+      <p class="form-msg" id="guideMsg" hidden></p>
+      <div class="dialog-actions">
+        <button class="btn primary" type="button" data-close data-i18n="close2"></button>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>

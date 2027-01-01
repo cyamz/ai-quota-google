@@ -33,8 +33,8 @@ const STR = {
     width: '宽度',
     compact: '紧凑模式（只显示摘要条）',
     refresh: '立即刷新额度',
-    installBridge: '安装浏览器桥接扩展…',
-    extDir: '浏览器桥接扩展目录…',
+    installBridge: '连接浏览器 / 安装扩展…',
+    extDir: '扩展所在文件夹…',
     openInBrowser: '在浏览器中打开',
     autoStart: '开机自启',
     autoStartFailed: '开机自启设置失败',
@@ -57,8 +57,8 @@ const STR = {
     width: 'Width',
     compact: 'Compact mode (summary only)',
     refresh: 'Refresh now',
-    installBridge: 'Install browser bridge extension…',
-    extDir: 'Browser bridge extension folder…',
+    installBridge: 'Connect browser / install extension…',
+    extDir: 'Extension folder…',
     openInBrowser: 'Open in browser',
     autoStart: 'Start at login',
     autoStartFailed: 'Could not set start-at-login',
@@ -144,7 +144,7 @@ async function boot() {
   for (const k of ['alwaysOnTop', 'locked', 'autoStart']) if (typeof w[k] === 'boolean') state[k] = w[k];
 
   // 浏览器桥接一有新数据就让界面刷新，不等下一个轮询周期
-  server = createServer(config, { onBridge: () => win?.webContents.send('widget:refresh') });
+  server = createServer(config, { onBridge: () => win?.webContents.send('widget:refresh', 'soft') }); // soft = 只是桥接来了新数据，别再反过来请扩展刷新
   try {
     ({ url } = await listenWithFallback(server.server, { host: '127.0.0.1', port: config.port }));
   } catch (err) {
@@ -366,6 +366,7 @@ function showWindow() {
 
 let persistTimer = null;
 let resizeTimer = null;
+let pushedUpBy = 0; // 弹窗撑高窗口时被顶上去的像素数，弹窗关掉要还回去（见 widget:resize）
 
 function schedulePersist() {
   clearTimeout(persistTimer);
@@ -420,11 +421,20 @@ function findChrome() {
 }
 
 /**
- * 一键安装引导：扩展目录复制到剪贴板（「加载已解压的扩展程序」的文件夹框里直接粘贴），再在 Chrome 里打开 chrome://extensions。
- * Chrome 已经开着时只会多一个标签页，不碰现有窗口和登录态。
+ * 连接浏览器的向导在渲染层（一个弹窗：商店安装 / 本机安装两种方式，带分步说明）；这里只做两件实际的事：
+ * 复制扩展目录（「加载已解压的扩展程序」的文件夹框里直接粘贴）和在 Chrome 里打开 chrome://extensions
+ * （Chrome 已经开着时只会多一个标签页，不碰现有窗口和登录态）。
  */
 function installBridge() {
+  win?.webContents.send('widget:show-bridge-guide');
+}
+
+function copyExtensionDir() {
   clipboard.writeText(EXTENSION_DIR);
+  return EXTENSION_DIR;
+}
+
+function openExtensionsPage() {
   const chrome = findChrome();
   if (!chrome) return openExtensionDir();
   try {
@@ -460,7 +470,7 @@ function setWidth(px) {
 function setCompact(on) {
   saveConfig({ ui: { compact: on } });
   server?.setConfig(loadConfig());
-  win?.webContents.send('widget:refresh');
+  win?.webContents.send('widget:refresh', 'soft');
   broadcastState();
 }
 
@@ -548,6 +558,7 @@ function stopDrag() {
   if (!drag) return;
   clearInterval(drag.timer);
   drag = null;
+  pushedUpBy = 0; // 用户自己拖过位置了，之前被顶上去的那段不用再还
   schedulePersist(); // setPosition 不触发 moved（实测），松手后自己补一次位置持久化
 }
 ipcMain.on('widget:drag-start', () => {
@@ -579,7 +590,19 @@ ipcMain.on('widget:resize', (_e, payload) => {
     // 窗口不能比显示器工作区还高（四个数据源全开时卡片能到 1400px+）：多出来的内容在卡片内部滚动
     const work = screen.getDisplayMatching(b).workArea;
     const h = Math.min(height + MARGIN * 2, work.height);
-    const y = Math.max(work.y, Math.min(b.y, work.y + work.height - h));
+    let y = Math.max(work.y, Math.min(b.y, work.y + work.height - h));
+    // 弹窗（向导 / 设置）把卡片撑高时窗口会被顶上去；弹窗关掉卡片缩回来，要把之前顶上去的那段还回去，
+    // 不然开一次向导小组件就往上挪一截。只在"窗口自己变高导致被顶上去"时记，用户拖动的位置不受影响
+    if (h > b.height && y < b.y) {
+      pushedUpBy = (pushedUpBy || 0) + (b.y - y);
+    } else if (h < b.height && pushedUpBy) {
+      const back = Math.min(pushedUpBy, work.y + work.height - h - y);
+      if (back > 0) {
+        y += back;
+        pushedUpBy -= back;
+      }
+    }
+    if (pushedUpBy <= 0) pushedUpBy = 0;
     if (b.width !== w || b.height !== h || b.y !== y) win.setBounds({ x: b.x, y, width: w, height: h });
     scheduleCapture(40);
   }, 40);
@@ -591,4 +614,6 @@ ipcMain.on('widget:open-browser', () => shell.openExternal(url));
 ipcMain.on('widget:quit', () => app.quit());
 ipcMain.on('widget:open-extension', () => openExtensionDir());
 ipcMain.on('widget:install-bridge', () => installBridge());
+ipcMain.handle('widget:copy-extension-dir', () => copyExtensionDir());
+ipcMain.on('widget:open-extensions', () => openExtensionsPage());
 ipcMain.on('widget:open-target', (_e, target) => openTarget(String(target || '')));

@@ -4,3 +4,4 @@ config/wallpaper.*
 *.log
 config/bridge-cache.json
 extension/_metadata/
+dist/

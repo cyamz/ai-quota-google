@@ -1,14 +1,22 @@
 {
-  "extName": { "message": "AI Quota Google Bridge" },
-  "extDesc": { "message": "Reads Gemini App usage, Colab compute units, Flow credits and Google One storage with your existing Google login and pushes them to the AI Quota Google desktop widget. Read-only; cookies never leave the browser." },
-  "popupTitle": { "message": "AI Quota Google Bridge" },
-  "popupHint": { "message": "Reads Gemini App usage, Colab compute units, Flow credits and Google One storage with the Google login already in this browser. Cookies never leave the browser." },
+  "extName": { "message": "AI Quota Bridge" },
+  "extDesc": { "message": "Reads your AI plan quotas (Gemini App usage, Colab compute units, Flow credits, Google One storage) with the login already in your browser and pushes them to the AI Quota desktop widget on this computer. Read-only; cookies never leave the browser." },
+  "popupTitle": { "message": "AI Quota Bridge" },
+  "popupHint": { "message": "Reads AI plan quotas with the login already in this browser and pushes them to the desktop widget; cookies never leave the browser. On demand by default: it syncs while you have Gemini / Flow open, keeps showing the last data otherwise, and only opens a short-lived tab when you click ⟳ in the widget." },
   "checking": { "message": "Checking…" },
   "syncing": { "message": "Syncing…" },
   "connected": { "message": "Connected to the widget (127.0.0.1:$PORT$) · synced $AGO$", "placeholders": { "port": { "content": "$1" }, "ago": { "content": "$2" } } },
   "neverPushed": { "message": "No sync yet — click the button below" },
-  "notConnected": { "message": "AI Quota Google widget not running (127.0.0.1:47891)" },
+  "notConnected": { "message": "AI Quota widget not running (127.0.0.1:47891)" },
   "syncNow": { "message": "Sync now" },
   "secondsAgo": { "message": "$N$ s ago", "placeholders": { "n": { "content": "$1" } } },
-  "minutesAgo": { "message": "$N$ min ago", "placeholders": { "n": { "content": "$1" } } }
+  "minutesAgo": { "message": "$N$ min ago", "placeholders": { "n": { "content": "$1" } } },
+  "tabsLine": { "message": "Background tabs: $TABS$", "placeholders": { "tabs": { "content": "$1" } } },
+  "tabsNone": { "message": "none (reopened on the next sync)" },
+  "demandActive": { "message": "Using tabs you have open: $TABS$", "placeholders": { "tabs": { "content": "$1" } } },
+  "demandIdle": { "message": "On-demand mode: syncs while Gemini / Flow are open; showing the last data" },
+  "keepTabs": { "message": "Keep background tabs (fully automatic every minute)" },
+  "siteGemini": { "message": "Gemini" },
+  "siteFlow": { "message": "Flow" },
+  "siteColab": { "message": "Colab" }
 }

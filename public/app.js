@@ -169,7 +169,7 @@
       collapseTip: '点击折叠 / 展开',
       openX: '打开 {name}',
       pendingTitle: '还没装浏览器桥接扩展',
-      pendingHintDesktop: '点右边按钮：Chrome 里开「开发者模式」→「加载已解压的扩展程序」→ 粘贴路径 → 选择文件夹，一次就好',
+      pendingHintDesktop: '点右边按钮，按向导装一次「AI Quota Bridge」扩展就好',
       pendingHintWeb: '需要桌面小组件 + Chrome 桥接扩展',
       installBridge: '安装桥接扩展',
       pendingBrief: '同样等待浏览器桥接',
@@ -205,8 +205,8 @@
       wallpaperReset: '恢复默认',
       wallpaperHint: '换成自己的图后，玻璃会实时模糊它。图片只存在本机。',
       bridge: '浏览器桥接（Gemini App / Colab / Flow / 存储）',
-      bridgeInstall: '安装到 Chrome…',
-      bridgeHint: '用你 Chrome 里现成的 Google 登录态读 Gemini App 用量、Colab 计算单元、Flow 积分和 Google One 存储，不用再登录，cookie 不离开浏览器。点「安装到 Chrome…」会把扩展目录复制到剪贴板并打开 chrome://extensions：右上角开「开发者模式」→「加载已解压的扩展程序」→ 在文件夹框里粘贴路径 → 选择文件夹。只要装这一次，之后浏览器开着就每分钟自动同步。Chrome 启动时若弹「停用开发者模式扩展程序」，直接关掉别点停用。',
+      bridgeInstall: '连接浏览器…',
+      bridgeHint: '用你 Chrome 里现成的登录态读 Gemini App 用量、Colab 计算单元、Flow 积分和 Google One 存储，不用再登录，cookie 不离开浏览器。点「连接浏览器」看两种安装方式；默认按需同步，开着 Gemini / Flow 时自动同步，没开就显示上次的数据。',
       display: '显示',
       optSummary: '总览摘要条',
       optAntigravity: 'Antigravity 面板',
@@ -241,6 +241,27 @@
       bridgeConnected: '已连接 · {ago}同步',
       bridgeClosed: '浏览器没开 · 上次同步 {ago}（显示的是那次的数据）',
       bridgeMissing: '未安装扩展',
+      refreshPending: '等待浏览器同步…',
+      refreshPendingTip: '已经请浏览器读一次新数据，通常 30 秒内到；Chrome 没开的话，开了就会同步',
+      guideTitle: '连接浏览器',
+      guideIntro: 'Gemini App / Colab / Flow / 存储的额度要用你浏览器里已登录的账号读取。装一次「AI Quota Bridge」扩展就好，之后 Chrome 开着就会同步。',
+      guideStoreTitle: '从 Chrome 应用商店安装',
+      guideRecommended: '推荐',
+      guideStoreDesc: '一键安装、自动更新，不用开发者模式。',
+      guideStoreBtn: '打开商店页面',
+      guideCopy: '复制路径',
+      guideOpen: '打开扩展页',
+      guideLocalTitle: '本机安装（开发者模式）',
+      guideLocalDesc: '不用账号、离线也行。五步，一次就好：',
+      guideStep1: '复制扩展所在的文件夹',
+      guideStep2: '打开 Chrome 的扩展管理页',
+      guideStep3: '打开右上角的「开发者模式」',
+      guideStep4: '点「加载已解压的扩展程序」，粘贴路径，选择文件夹：',
+      guideStep5: '回到这里，几秒内会显示「已连接」',
+      guideNote: 'Chrome 启动时若弹「停用开发者模式扩展程序」，直接关掉，别点停用。',
+      guideNoteDev: '默认按需同步：你开着 Gemini / Flow 时自动同步，没开就显示上次的数据；点挂件的 ⟳ 会临时开一个标签页读完即关。想每分钟全自动，点扩展图标勾上「保持后台标签页」。',
+      guideCopied: '已复制：{dir}',
+      close2: '关闭',
       linkNames: { antigravity: 'Antigravity', gemini: 'Gemini', 'gemini-usage': 'Gemini 用量', flow: 'Flow', colab: 'Colab', credits: 'AI 积分明细', storage: 'Google One 存储', notebooklm: 'NotebookLM', whisk: 'Whisk', aistudio: 'AI Studio', one: 'Google One 套餐' },
     },
     en: {
@@ -346,7 +367,7 @@
       collapseTip: 'Click to collapse / expand',
       openX: 'Open {name}',
       pendingTitle: 'Browser bridge extension not installed yet',
-      pendingHintDesktop: 'Click the button: in Chrome turn on Developer mode → Load unpacked → paste the path → Select folder. One time only.',
+      pendingHintDesktop: 'Click the button and follow the guide to install the "AI Quota Bridge" extension once',
       pendingHintWeb: 'Needs the desktop widget + the Chrome bridge extension',
       installBridge: 'Install bridge',
       pendingBrief: 'Also waiting for the bridge',
@@ -382,8 +403,8 @@
       wallpaperReset: 'Reset',
       wallpaperHint: 'Pick your own picture and the glass blurs it live. Stored on this machine only.',
       bridge: 'Browser bridge (Gemini App / Colab / Flow / Storage)',
-      bridgeInstall: 'Install in Chrome…',
-      bridgeHint: 'Reads Gemini App usage, Colab compute units, Flow credits and Google One storage with the Google login already in your Chrome — no new login, cookies never leave the browser. "Install in Chrome…" copies the extension folder to the clipboard and opens chrome://extensions: turn on Developer mode → Load unpacked → paste the path → Select folder. One time only; afterwards it syncs every minute while Chrome is open. If Chrome shows "Disable developer mode extensions" at startup, just close it.',
+      bridgeInstall: 'Connect browser…',
+      bridgeHint: 'Reads Gemini App usage, Colab compute units, Flow credits and Google One storage with the login already in your Chrome — no new login, cookies never leave the browser. Click "Connect browser" for the two ways to install it. On demand by default: syncs while Gemini / Flow are open, keeps the last data otherwise.',
       display: 'Display',
       optSummary: 'Summary strip',
       optAntigravity: 'Antigravity panel',
@@ -418,6 +439,27 @@
       bridgeConnected: 'Connected · synced {ago}',
       bridgeClosed: 'Browser closed · last sync {ago} (showing that data)',
       bridgeMissing: 'Extension not installed',
+      refreshPending: 'Waiting for the browser…',
+      refreshPendingTip: 'The browser was asked for fresh data; it usually arrives within 30 s. If Chrome is closed, it syncs once you open it',
+      guideTitle: 'Connect your browser',
+      guideIntro: 'Gemini App / Colab / Flow / storage quotas are read with the account already signed in inside your browser. Install the "AI Quota Bridge" extension once; after that it syncs whenever Chrome is open.',
+      guideStoreTitle: 'Install from the Chrome Web Store',
+      guideRecommended: 'Recommended',
+      guideStoreDesc: 'One click, updates itself, no developer mode.',
+      guideStoreBtn: 'Open the store page',
+      guideCopy: 'Copy path',
+      guideOpen: 'Open extensions page',
+      guideLocalTitle: 'Install locally (developer mode)',
+      guideLocalDesc: 'No account needed, works offline. Five steps, once:',
+      guideStep1: 'Copy the extension folder',
+      guideStep2: 'Open the Chrome extensions page',
+      guideStep3: 'Turn on "Developer mode" (top right)',
+      guideStep4: 'Click "Load unpacked", paste the path, select the folder:',
+      guideStep5: 'Back here: "Connected" appears within seconds',
+      guideNote: 'If Chrome asks to "Disable developer mode extensions" at startup, just close the dialog.',
+      guideNoteDev: 'On demand by default: it syncs while you have Gemini / Flow open and keeps the last data otherwise; clicking ⟳ in the widget opens a short-lived tab, reads, and closes it. For fully automatic sync every minute, open the extension popup and tick "Keep background tabs".',
+      guideCopied: 'Copied: {dir}',
+      close2: 'Close',
       linkNames: { antigravity: 'Antigravity', gemini: 'Gemini', 'gemini-usage': 'Gemini usage', flow: 'Flow', colab: 'Colab', credits: 'AI credits activity', storage: 'Google One storage', notebooklm: 'NotebookLM', whisk: 'Whisk', aistudio: 'AI Studio', one: 'Google One plans' },
     },
   };
@@ -443,6 +485,7 @@
     for (const node of document.querySelectorAll('[data-i18n-aria]')) node.setAttribute('aria-label', t(node.dataset.i18nAria));
     els.linkName.placeholder = t('linkNamePlaceholder');
     els.linkTarget.placeholder = 'https://';
+    fitDialog(); // 文案换了长短，撑开的卡片高度也要跟着变
   }
 
   /* ---------------- 状态 ---------------- */
@@ -490,6 +533,14 @@
     resetWallpaperBtn: $('#resetWallpaperBtn'),
     bridgeStatus: $('#bridgeStatus'),
     bridgeDirBtn: $('#bridgeDirBtn'),
+    bridgeModal: $('#bridgeModal'),
+    guideStore: $('#guideStore'),
+    guideLocalNum: $('#guideLocalNum'),
+    guideStoreBtn: $('#guideStoreBtn'),
+    guideCopyBtn: $('#guideCopyBtn'),
+    guideOpenBtn: $('#guideOpenBtn'),
+    guideExtDir: $('#guideExtDir'),
+    guideMsg: $('#guideMsg'),
     linksList: $('#linksList'),
     linkName: $('#linkName'),
     linkTarget: $('#linkTarget'),
@@ -1023,7 +1074,7 @@
         { class: 'error compact update' },
         icon('refresh'),
         el('div', { class: 'error-text' }, el('div', { class: 'error-title' }, t('updateTitle')), el('div', { class: 'error-hint' }, t('updateHint'))),
-        isDesktop ? el('button', { class: 'btn primary', type: 'button', onclick: () => bridge.installBridge() }, t('openExtensions')) : null,
+        isDesktop ? el('button', { class: 'btn primary', type: 'button', onclick: openBridgeGuide }, t('openExtensions')) : null,
       );
     }
     // 等浏览器桥接：压成一行（标题 + 一句提示 + 安装按钮）；几张卡片同时等时后面几张只留一行
@@ -1036,7 +1087,7 @@
         { class: 'error compact' },
         icon('alert'),
         el('div', { class: 'error-text' }, el('div', { class: 'error-title' }, t('pendingTitle')), el('div', { class: 'error-hint' }, isDesktop ? t('pendingHintDesktop') : t('pendingHintWeb'))),
-        isDesktop ? el('button', { class: 'btn primary', type: 'button', onclick: () => bridge.installBridge() }, t('installBridge')) : null,
+        isDesktop ? el('button', { class: 'btn primary', type: 'button', onclick: openBridgeGuide }, t('installBridge')) : null,
       );
     }
     const L = localizeError(err, provider);
@@ -1049,7 +1100,7 @@
         {},
         el('div', { class: 'error-title', title: L.code }, L.title),
         L.hint && el('div', { class: 'error-hint' }, L.hint),
-        L.code !== 'DISABLED' && L.code.startsWith('BRIDGE_') && isDesktop ? el('button', { class: 'btn', type: 'button', onclick: () => bridge.installBridge() }, t('reinstall')) : null,
+        L.code !== 'DISABLED' && L.code.startsWith('BRIDGE_') && isDesktop ? el('button', { class: 'btn', type: 'button', onclick: openBridgeGuide }, t('reinstall')) : null,
         L.code !== 'DISABLED' && el('button', { class: 'btn', type: 'button', onclick: () => load(true) }, icon('refresh'), t('retry')),
       ),
     );
@@ -1098,6 +1149,12 @@
     const d = new Date(state.data.fetchedAt);
     // 紧凑模式下窗口很窄，只留时刻，别让右边的按钮把它挤成省略号
     // 紧凑模式下底栏挤着六个按钮，只留时刻；完整信息放 tooltip
+    // 用户点了刷新、还没等到浏览器推来新数据：底栏提示一句，推送一到就恢复成时刻
+    if (state.data.bridge?.refreshPending) {
+      els.updatedAt.textContent = t('refreshPending');
+      els.updatedAt.title = t('refreshPendingTip');
+      return;
+    }
     els.updatedAt.textContent = fmtClock(d).slice(0, 5);
     els.updatedAt.title = t('refreshEvery', { t: fmtClock(d), s: state.data.intervalSeconds });
   }
@@ -1198,11 +1255,50 @@
       showMsg(t('readStatusFailed', { m: err.message }));
     }
     els.modal.hidden = false;
+    fitDialog();
     els.fLang.focus();
   }
 
   function closeSettings() {
     els.modal.hidden = true;
+    els.bridgeModal.hidden = true;
+    fitDialog();
+  }
+
+  /**
+   * 桌面模式下窗口是贴着卡片大小的：弹窗打开时把卡片临时撑到弹窗需要的高度（不超过屏幕），
+   * 关掉再缩回去，不然紧凑模式（不到 300px 高）里向导只能在一小块里滚。
+   */
+  function fitDialog() {
+    if (!isDesktop) return;
+    const open = !els.modal.hidden || !els.bridgeModal.hidden;
+    const dialog = open ? (els.bridgeModal.hidden ? document.querySelector('#modal .dialog') : document.querySelector('#bridgeModal .dialog')) : null;
+    if (!dialog) {
+      document.documentElement.style.removeProperty('--dialog-min-h');
+      return;
+    }
+    // 弹窗自己最多长到 100vh - 40：要的是它把内容全展开时的高度（scrollHeight + 上下边距）
+    const need = Math.ceil(dialog.scrollHeight + 40 + 16);
+    const work = window.screen.availHeight - 80;
+    document.documentElement.style.setProperty('--dialog-min-h', `${Math.min(need, work)}px`);
+  }
+
+  /** 连接浏览器向导：商店安装（有地址才显示）/ 本机安装两条路，本机那条分步给按钮 */
+  async function openBridgeGuide() {
+    els.guideMsg.hidden = true;
+    const storeUrl = state.data?.bridge?.storeUrl || '';
+    els.guideStore.hidden = !storeUrl;
+    els.guideLocalNum.textContent = storeUrl ? '2' : '1';
+    els.guideStoreBtn.onclick = () => openTarget(storeUrl);
+    els.guideExtDir.textContent = isDesktop ? (await bridge.state().catch(() => ({})))?.extensionDir || '' : 'extension/';
+    els.bridgeModal.hidden = false;
+    fitDialog();
+  }
+
+  function guideFeedback(text, ok = true) {
+    els.guideMsg.hidden = false;
+    els.guideMsg.className = `form-msg${ok ? ' ok' : ''}`;
+    els.guideMsg.textContent = text;
   }
 
   function showMsg(text, ok = false) {
@@ -1306,8 +1402,13 @@
   els.fWallpaper.addEventListener('change', () => uploadWallpaper(els.fWallpaper.files?.[0]));
   els.resetWallpaperBtn.addEventListener('click', resetWallpaper);
   for (const node of document.querySelectorAll('[data-close]')) node.addEventListener('click', closeSettings);
+  els.guideCopyBtn.addEventListener('click', async () => {
+    const dir = await bridge.copyExtensionDir().catch(() => null);
+    if (dir) guideFeedback(t('guideCopied', { dir }));
+  });
+  els.guideOpenBtn.addEventListener('click', () => bridge.openExtensions());
   document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && !els.modal.hidden) closeSettings();
+    if (ev.key === 'Escape' && (!els.modal.hidden || !els.bridgeModal.hidden)) closeSettings();
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible' || !state.data) return;
@@ -1344,7 +1445,7 @@
     window.addEventListener('load', report);
 
     bridge.onWidth((px) => document.documentElement.style.setProperty('--widget-width', `${px}px`));
-    bridge.onRefresh(() => load(true));
+    bridge.onRefresh((why) => load(why !== 'soft')); // 带 soft 的是配置变化 / 桥接来了新数据：只重新取数，不请浏览器再读一遍
     bridge.onState((s) => {
       renderPin(!!s.alwaysOnTop);
       applyMaxHeight(s.maxHeight);
@@ -1356,7 +1457,8 @@
     els.pinBtn.addEventListener('click', () => bridge.togglePin());
     els.menuBtn.addEventListener('click', () => bridge.menu());
     els.menuBtn.innerHTML = ICON.menu;
-    els.bridgeDirBtn.addEventListener('click', () => bridge.installBridge());
+    els.bridgeDirBtn.addEventListener('click', openBridgeGuide);
+    bridge.onShowBridge(() => openBridgeGuide());
 
     /* 空白处：双击 = 展开 / 收起（紧凑模式），按住拖动 = 移动窗口。
        交互元素和设置弹窗不算空白；卡片主体上的按点只把滚动条让出来（拖动跳过，双击仍有效）；
@@ -1413,6 +1515,7 @@
   els.settingsBtn.innerHTML = ICON.settings;
   els.refreshBtn.innerHTML = ICON.refresh;
   els.closeBtn.innerHTML = ICON.close;
+  document.querySelector('#bridgeModal .dialog-head .btn').innerHTML = ICON.close; // 向导的关闭按钮
   applyStaticI18n();
   renderModeBtn();
   renderCompactBtn();
