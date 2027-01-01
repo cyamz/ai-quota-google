@@ -6,7 +6,7 @@
   "author": "cyamz",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/cyamz/ai-quota-google.git"
+    "url": "git+ssh://git@github.com/cyamz/ai-quota-hub.git"
   },
   "type": "module",
   "private": true,

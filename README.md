@@ -5,7 +5,7 @@
 **Google AI Pro / Ultra 套餐额度的 Windows 磨砂玻璃桌面挂件**
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6)](https://github.com/cyamz/ai-quota-google)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6)](https://github.com/cyamz/ai-quota-hub)
 [![Node](https://img.shields.io/badge/node-%E2%89%A5%2020-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![UI](https://img.shields.io/badge/UI-%E4%B8%AD%E6%96%87%20%2F%20English-8A2BE2)](#english)
 
@@ -16,6 +16,8 @@
 Gemini App 用量 · Antigravity 代码模型池 · Colab 计算单元 · Flow 积分 · Google One 存储，一张卡片全看完。
 总览摘要条 → 各池分组 → 5 小时 / 周 / 日进度条与倒计时；玻璃模糊的是挂件**正后方真实的桌面内容**，真正的 30px 圆角。
 界面中英双语，默认中文。
+
+> **路线图**：本仓库正在演化为 **AI Quota** 多厂商额度框架——核心 + 各厂商的「包」（`google` 是第一个，后续 `glm`、`openai`……），既能合在一个挂件里展示，也能按 profile 独立打开。目前仓库里只有 Google 这一个包，就是下面的 AI Quota Google。
 
 ## 目录
 
@@ -70,7 +72,7 @@ Gemini App 用量 · Antigravity 代码模型池 · Colab 计算单元 · Flow �
 需要 Windows 10 / 11 和 Node 20+。
 
 ```bash
-git clone git@github.com:cyamz/ai-quota-google.git
+git clone git@github.com:cyamz/ai-quota-hub.git
 cd ai-quota-google
 npm install          # 若 npm 的 install-scripts 策略拦住了 Electron 的 postinstall，再执行：node node_modules/electron/install.js
 npm run check        # 终端自检：各数据源是否可用
@@ -193,6 +195,8 @@ Gemini App 里没有单独的池子：出图走 5 小时 / 周两个池（Google
 | 玻璃方案取舍（DWM 模糊 / 亚克力 / 抓屏的实测记录） | rf-glass（PATCHES 笔记，见 `tessera-source/thirdparty/rf-glass`） | — | — |
 
 ## English
+
+*Roadmap: this repository is growing into **AI Quota**, a multi-vendor quota framework (core + one pack per vendor); Google is the first pack, GLM / OpenAI are planned. Packs can be shown together in one widget or opened alone per profile.*
 
 **AI Quota Google** is a frosted-glass Windows desktop widget for the quotas that come with a Google AI Pro / Ultra plan: Gemini App usage (5-hour / weekly / daily pools), Antigravity code-model pool (via the official `agy` CLI), Colab compute units, Flow credits (with the next reset time) and Google One storage. The UI is bilingual (Chinese by default, English in Settings → Language). Licensed under the Apache License 2.0.
 
