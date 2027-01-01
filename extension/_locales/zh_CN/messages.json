@@ -1,22 +1,93 @@
 {
-  "extName": { "message": "AI Quota Bridge" },
-  "extDesc": { "message": "用你浏览器里现成的登录态读取 AI 服务的额度（Gemini App 用量、Colab 计算单元、Flow 积分、Google One 存储），推给本机的 AI Quota 桌面小组件。只读，cookie 不离开浏览器。" },
-  "popupTitle": { "message": "AI Quota Bridge" },
-  "popupHint": { "message": "用你浏览器里现成的登录态读取 AI 服务的额度并推给本机小组件，cookie 不出浏览器。默认按需：你开着 Gemini / Flow 时顺手同步，没开就显示上次的数据，点小组件的 ⟳ 才临时开一个标签页读完即关。" },
-  "checking": { "message": "检查中…" },
-  "syncing": { "message": "同步中…" },
-  "connected": { "message": "已连接小组件（127.0.0.1:$PORT$）· $AGO$同步", "placeholders": { "port": { "content": "$1" }, "ago": { "content": "$2" } } },
-  "neverPushed": { "message": "还没同步过，点下面的按钮试一次" },
-  "notConnected": { "message": "没有连上 AI Quota 小组件（127.0.0.1:47891）" },
-  "syncNow": { "message": "立即同步一次" },
-  "secondsAgo": { "message": "$N$ 秒前", "placeholders": { "n": { "content": "$1" } } },
-  "minutesAgo": { "message": "$N$ 分钟前", "placeholders": { "n": { "content": "$1" } } },
-  "tabsLine": { "message": "后台标签页：$TABS$", "placeholders": { "tabs": { "content": "$1" } } },
-  "tabsNone": { "message": "无（下次同步时自动打开）" },
-  "demandActive": { "message": "正在借用你开着的标签页：$TABS$", "placeholders": { "tabs": { "content": "$1" } } },
-  "demandIdle": { "message": "按需模式：开着 Gemini / Flow 时自动同步；现在显示的是上次的数据" },
-  "keepTabs": { "message": "保持后台标签页（每分钟全自动同步）" },
-  "siteGemini": { "message": "Gemini" },
-  "siteFlow": { "message": "Flow" },
-  "siteColab": { "message": "Colab" }
+  "extName": {
+    "message": "AI Quota Bridge"
+  },
+  "extDesc": {
+    "message": "用你浏览器里现成的登录态读取 AI 服务的额度（Gemini App 用量、Colab 计算单元、Flow 积分、Google One 存储），推给本机的 AI Quota 桌面小组件。只读，cookie 不离开浏览器。"
+  },
+  "popupTitle": {
+    "message": "AI Quota Bridge"
+  },
+  "popupHint": {
+    "message": "用你浏览器里现成的登录态读取 AI 服务的额度并推给本机小组件，cookie 不出浏览器。默认按需：你开着 Gemini / Flow 时顺手同步，没开就显示上次的数据，点小组件的 ⟳ 才临时开一个标签页读完即关。"
+  },
+  "checking": {
+    "message": "检查中…"
+  },
+  "syncing": {
+    "message": "同步中…"
+  },
+  "connected": {
+    "message": "已连接小组件（127.0.0.1:$PORT$）· $AGO$同步",
+    "placeholders": {
+      "port": {
+        "content": "$1"
+      },
+      "ago": {
+        "content": "$2"
+      }
+    }
+  },
+  "neverPushed": {
+    "message": "还没同步过，点下面的按钮试一次"
+  },
+  "notConnected": {
+    "message": "没有连上 AI Quota 小组件（127.0.0.1:47891）"
+  },
+  "syncNow": {
+    "message": "立即同步一次"
+  },
+  "syncFailed": {
+    "message": "同步时出了点问题，请再试一次"
+  },
+  "secondsAgo": {
+    "message": "$N$ 秒前",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "minutesAgo": {
+    "message": "$N$ 分钟前",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabsLine": {
+    "message": "后台标签页：$TABS$",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabsNone": {
+    "message": "无（下次同步时自动打开）"
+  },
+  "demandActive": {
+    "message": "正在借用你开着的标签页：$TABS$",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      }
+    }
+  },
+  "demandIdle": {
+    "message": "按需模式：开着 Gemini / Flow 时自动同步；现在显示的是上次的数据"
+  },
+  "keepTabs": {
+    "message": "保持后台标签页（每分钟全自动同步）"
+  },
+  "siteGemini": {
+    "message": "Gemini"
+  },
+  "siteFlow": {
+    "message": "Flow"
+  },
+  "siteColab": {
+    "message": "Colab"
+  }
 }

@@ -322,7 +322,13 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     return true;
   }
   if (msg === 'poll-now') {
-    push({ manual: true }).then(status).then(sendResponse, (err) => sendResponse({ lastError: String(err) }));
+    push({ manual: true })
+      .then(status)
+      .then(sendResponse, async (err) => {
+        // 同步过程抛了异常：原始报错只记在 service worker 控制台，弹窗里显示一句人话
+        console.error('[AI Quota Bridge] push failed', err);
+        sendResponse({ ...(await status()), lastError: chrome.i18n.getMessage('syncFailed') });
+      });
     return true;
   }
   if (msg && msg.type === 'set-keep-tabs') {

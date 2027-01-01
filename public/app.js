@@ -93,6 +93,7 @@
       reinstall: '重新安装扩展',
       openExtensions: '打开 chrome://extensions',
       staleTip: '浏览器没开，这是最后一次同步的数据；开着 Chrome 就会每分钟更新',
+      staleTipAgy: 'Antigravity 暂时读不到（没开、没登录或网络问题），这是最后一次拿到的数据；恢复后自动更新',
       agoSec: '{n} 秒前',
       agoMin: '{n} 分钟前',
       agoHour: '{n} 小时前',
@@ -291,6 +292,7 @@
       reinstall: 'Reinstall extension',
       openExtensions: 'Open chrome://extensions',
       staleTip: 'Browser is closed; this is the last synced data. It updates every minute while Chrome is open.',
+      staleTipAgy: 'Antigravity could not be read just now (closed, signed out or a network issue); this is the last data. It updates by itself once it responds again',
       agoSec: '{n} s ago',
       agoMin: '{n} min ago',
       agoHour: '{n} h ago',
@@ -636,6 +638,14 @@
   }
 
   /** "N 分钟前 / N 小时前"：浏览器关着、数据是最后一次推送时用 */
+  /** 过期数据的提示：桥接项是"浏览器没开"；本机的 agy（带 staleError）把这次没读到的原因也放进去 */
+  function staleTip(provider) {
+    const e = provider?.staleError;
+    if (!e) return t('staleTip');
+    const why = e.hint || e.message || '';
+    return why ? `${t('staleTipAgy')}\n${why}` : t('staleTipAgy');
+  }
+
   function fmtAgo(minutes) {
     if (minutes < 60) return t('agoMin', { n: minutes });
     if (minutes < 24 * 60) return t('agoHour', { n: Math.round(minutes / 60) });
@@ -808,7 +818,7 @@
         if (c.provider?.ok && c.provider.staleMinutes != null) {
           stat.classList.add('stale');
           $('.stat-sub', stat).append(` · ${fmtAgo(c.provider.staleMinutes)}`);
-          stat.title = t('staleTip');
+          stat.title = staleTip(c.provider);
         }
         return stat;
       }),
@@ -1123,7 +1133,7 @@
       el(
         'span',
         { class: 'panel-right' },
-        el('span', { class: `tag ${tagClass}`, title: stale ? t('staleTip') : '' }, stale ? `${tagText} · ${fmtAgo(provider.staleMinutes)}` : tagText),
+        el('span', { class: `tag ${tagClass}`, title: stale ? staleTip(provider) : '' }, stale ? `${tagText} · ${fmtAgo(provider.staleMinutes)}` : tagText),
         // 卡片上的快捷入口：↗ 打开对应网页 / 本机应用
         el('button', { class: 'btn icon panel-link', type: 'button', title: t('openX', { name: title }), 'aria-label': t('openX', { name: title }), onclick: () => openTarget(PANEL_LINKS[key]) }, icon('external')),
       ),
